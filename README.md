@@ -2,8 +2,7 @@
 
 An interrupt-driven embedded monitoring and fault-response system built using **Arduino Uno R3 and C++**.
 
-FRED monitors motion, physical tampering and heartbeat activity through multiple hardware inputs. It combines Pin Change Interrupts, Timer1 periodic interrupts and priority-based decision logic to detect abnormal conditions and provide visual, audible and LCD feedback.
-
+FRED monitors motion, physical tampering and heartbeat activity through multiple hardware inputs. It combines AVR Pin Change Interrupts, Timer1 periodic interrupts and priority-based decision logic to detect abnormal conditions and provide visual, audible and LCD feedback.
 
 ## Project Demonstration
 
@@ -48,7 +47,6 @@ FRED is an Arduino-based embedded monitoring system that detects motion, physica
 
 ![Serial monitoring](screenshots/07_serial_interrupts.png)
 
-
 ## Key Engineering Features
 
 - Event-driven input monitoring using AVR Pin Change Interrupts.
@@ -56,13 +54,13 @@ FRED is an Arduino-based embedded monitoring system that detects motion, physica
 - External heartbeat monitoring using a 555 timer circuit.
 - Manual heartbeat input for system recovery.
 - Priority-based fault detection and response.
-- Interrupt-safe event handling using shared state flags.
+- ISR-shared event flags separating interrupt detection from main-loop processing.
 - LCD, LED and buzzer-based status indication.
 - Modular embedded C++ implementation.
 
 ## System Architecture
 
-FRED follows a Sense–Think–Act architecture.
+FRED follows a **Sense–Think–Act** architecture, combining event-driven input monitoring with periodic system checks.
 
 ```mermaid
 flowchart TD
@@ -119,7 +117,7 @@ This keeps the interrupt routines lightweight and separates event detection from
 
 Timer1 is configured in Clear Timer on Compare (CTC) mode to generate an approximately one-second periodic event.
 
-Configuration:
+**Configuration:**
 
 - Prescaler: 1024
 - Compare register (`OCR1A`): 15624
@@ -158,42 +156,6 @@ The system communicates its state through three output mechanisms:
 - **LED indicators:** Provide visual feedback for healthy, warning and motion-alert conditions.
 - **Buzzer:** Provides an audible indication for relevant alert conditions.
 
-## System Demonstration
-
-The following screenshots show the FRED system operating in different simulated conditions using Tinkercad.
-
-### Complete Hardware Configuration
-
-![Complete FRED hardware configuration](screenshots/01_complete_fred_system.png)
-
-### Operating Conditions
-
-**Normal operation**
-
-![Normal system operation](screenshots/02_normal_operation.png)
-
-**PIR motion detection**
-
-![PIR motion detection](screenshots/03_pir_motion.png)
-
-**Heartbeat failure**
-
-![Heartbeat failure detection](screenshots/04_heartbeat_lost.png)
-
-**Tilt and tamper detection**
-
-![Tilt and tamper detection](screenshots/06_tilt_tamper.png)
-
-### Interrupt and Event Monitoring
-
-The Serial Monitor provides visibility into periodic Timer1 checks, heartbeat pulse activity and detected input events.
-
-![Serial interrupt monitoring](screenshots/07_serial_interrupts.png)
-
-### Priority Handling
-
-![Priority-based alert response](screenshots/05_priority_test.png)
-
 ## Testing and Validation
 
 The implementation was developed around the following test scenarios:
@@ -204,6 +166,7 @@ The implementation was developed around the following test scenarios:
 - Missing heartbeat and timeout detection.
 - Manual heartbeat input.
 - Periodic monitoring through Timer1.
+- Priority-based handling of multiple system conditions.
 
 These scenarios exercise the event-driven input handling, periodic monitoring and priority-based response logic.
 
@@ -212,8 +175,17 @@ These scenarios exercise the event-driven input handling, periodic monitoring an
 ```text
 FRED/
 ├── circuit/
+│   ├── fred-main-system-schematic.png
+│   └── fred-heartbeat-circuit-schematic.png
 ├── report/
 ├── screenshots/
+│   ├── 01_complete_fred_system.png
+│   ├── 02_normal_operation.png
+│   ├── 03_pir_motion.png
+│   ├── 04_heartbeat_lost.png
+│   ├── 05_priority_test.png
+│   ├── 06_tilt_tamper.png
+│   └── 07_serial_interrupts.png
 ├── TaskM1.cpp
 ├── TaskM1.ino
 └── README.md
@@ -221,7 +193,7 @@ FRED/
 
 ## Technologies and Concepts
 
-**Languages:** C++
+**Language:** C++
 
 **Hardware:** Arduino Uno R3, PIR sensor, tilt sensor, 555 timer circuit, LCD, LEDs and buzzer.
 
