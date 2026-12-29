@@ -113,6 +113,42 @@ The system communicates its state through three output mechanisms:
 - **LED indicators:** Provide visual feedback for healthy, warning and motion-alert conditions.
 - **Buzzer:** Provides an audible indication for relevant alert conditions.
 
+## System Demonstration
+
+The following screenshots show the FRED system operating in different simulated conditions using Tinkercad.
+
+### Complete Hardware Configuration
+
+![Complete FRED hardware configuration](screenshots/01_complete_fred_system.png)
+
+### Operating Conditions
+
+**Normal operation**
+
+![Normal system operation](screenshots/02_normal_operation.png)
+
+**PIR motion detection**
+
+![PIR motion detection](screenshots/03_pir_motion.png)
+
+**Heartbeat failure**
+
+![Heartbeat failure detection](screenshots/04_heartbeat_lost.png)
+
+**Tilt and tamper detection**
+
+![Tilt and tamper detection](screenshots/06_tilt_tamper.png)
+
+### Interrupt and Event Monitoring
+
+The Serial Monitor provides visibility into periodic Timer1 checks, heartbeat pulse activity and detected input events.
+
+![Serial interrupt monitoring](screenshots/07_serial_interrupts.png)
+
+### Priority Handling
+
+![Priority-based alert response](screenshots/05_priority_test.png)
+
 ## Testing and Validation
 
 The implementation was developed around the following test scenarios:
