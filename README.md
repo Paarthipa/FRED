@@ -19,7 +19,7 @@ FRED is an Arduino-based embedded monitoring system that detects motion, physica
 | Normal operation | Green LED and healthy LCD status |
 | Motion detected | Red LED, buzzer and motion alert |
 | Tampering detected | Yellow LED, buzzer and warning status |
-| Heartbeat lost | Yellow LED and heartbeat fault status |
+| Heartbeat lost | Yellow LED and fault status |
 
 ### Simulation Evidence
 
@@ -52,11 +52,11 @@ FRED is an Arduino-based embedded monitoring system that detects motion, physica
 - Event-driven input monitoring using AVR Pin Change Interrupts.
 - Timer1 configured in CTC mode for periodic monitoring.
 - External heartbeat monitoring using a 555 timer circuit.
-- Manual heartbeat input for system recovery.
+- Manual heartbeat input for refreshing heartbeat activity.
 - Priority-based fault detection and response.
 - ISR-shared event flags separating interrupt detection from main-loop processing.
 - LCD, LED and buzzer-based status indication.
-- Modular embedded C++ implementation.
+- Embedded C++ implementation using AVR register-level interrupt configuration.
 
 ## System Architecture
 
@@ -131,7 +131,7 @@ The external 555 timer circuit generates a periodic heartbeat signal monitored t
 
 The system tracks heartbeat activity and uses a timeout threshold of approximately 3,000 ms to identify a missing heartbeat.
 
-A manual heartbeat input on A1 provides an additional way to refresh heartbeat activity.
+A manual heartbeat input on A1 provides an additional way to refresh the heartbeat timestamp.
 
 If the expected heartbeat is not received within the configured timeout, the system identifies a heartbeat fault and updates its status accordingly.
 
@@ -166,7 +166,7 @@ The implementation was developed around the following test scenarios:
 - Missing heartbeat and timeout detection.
 - Manual heartbeat input.
 - Periodic monitoring through Timer1.
-- Priority-based handling of multiple system conditions.
+- Priority-based handling of system conditions.
 
 These scenarios exercise the event-driven input handling, periodic monitoring and priority-based response logic.
 
