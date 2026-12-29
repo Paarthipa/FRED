@@ -4,6 +4,51 @@ An interrupt-driven embedded monitoring and fault-response system built using **
 
 FRED monitors motion, physical tampering and heartbeat activity through multiple hardware inputs. It combines Pin Change Interrupts, Timer1 periodic interrupts and priority-based decision logic to detect abnormal conditions and provide visual, audible and LCD feedback.
 
+
+## Project Demonstration
+
+FRED is an Arduino-based embedded monitoring system that detects motion, physical tampering and heartbeat failures. It uses hardware interrupts and priority-based decision logic to respond to abnormal conditions.
+
+### Complete Hardware Setup
+
+![FRED complete hardware configuration](screenshots/01_complete_fred_system.png)
+
+### System Behaviour
+
+| Operating condition | System response |
+|---|---|
+| Normal operation | Green LED and healthy LCD status |
+| Motion detected | Red LED, buzzer and motion alert |
+| Tampering detected | Yellow LED, buzzer and warning status |
+| Heartbeat lost | Yellow LED and heartbeat fault status |
+
+### Simulation Evidence
+
+**Normal operation**
+
+![Normal operation](screenshots/02_normal_operation.png)
+
+**Motion detection**
+
+![Motion detection](screenshots/03_pir_motion.png)
+
+**Heartbeat failure**
+
+![Heartbeat failure](screenshots/04_heartbeat_lost.png)
+
+**Priority-based alert handling**
+
+![Priority handling](screenshots/05_priority_test.png)
+
+**Tamper detection**
+
+![Tamper detection](screenshots/06_tilt_tamper.png)
+
+**Interrupt and serial monitoring**
+
+![Serial monitoring](screenshots/07_serial_interrupts.png)
+
+
 ## Key Engineering Features
 
 - Event-driven input monitoring using AVR Pin Change Interrupts.
