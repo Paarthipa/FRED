@@ -109,7 +109,7 @@ flowchart TD
 
 The system uses the AVR `PCINT0_vect` interrupt service routine to monitor changes on the input pins connected to the PIR sensor, tilt sensor and external heartbeat circuit.
 
-The interrupt mechanism detects input transitions and updates event flags for processing by the main program.
+The interrupt service routine detects input transitions and updates event flags, allowing the main program to process events and apply the appropriate system response.
 
 This keeps the interrupt routines lightweight and separates event detection from higher-level system decisions.
 
@@ -177,7 +177,6 @@ FRED/
 ├── circuit/
 │   ├── fred-main-system-schematic.png
 │   └── fred-heartbeat-circuit-schematic.png
-├── report/
 ├── screenshots/
 │   ├── 01_complete_fred_system.png
 │   ├── 02_normal_operation.png
